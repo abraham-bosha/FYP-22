@@ -13,6 +13,12 @@ versioned_files = [
 ]
 changelog = "fyp-i/CHANGELOG.md"
 
+[packages.trw]
+versioned_files = [
+    { path = "trw/VERSION", regex = '(?<version>\d+\.\d+\.\d+)' },
+]
+changelog = "trw/CHANGELOG.md"
+
 # (===
 [[workflows]]
 name = "document-change"

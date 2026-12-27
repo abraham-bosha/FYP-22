@@ -1,0 +1,24 @@
+% TODO: Declare every abbreviation used in the report in this file, in
+% alphabetical order. The declared abbreviations are listed automatically under
+% "List of Abbreviations", but only the ones that are used in the text appear
+% there.
+%
+% This is how you declare an abbreviation:
+%   \DeclareAcronym{ime}{
+%     short = IME,
+%     long  = Input Method Editor
+%   }
+%
+% If an abbreviation is so common that it needs no expansion the first time it
+% appears, add the first-style option:
+%   \DeclareAcronym{api}{
+%     short       = API,
+%     long        = Application Programming Interface,
+%     first-style = short
+%   }
+%
+% In the text, use the key from the declaration instead of typing the
+% abbreviation yourself:
+%   \ac{ime} prints the long form followed by the short form the first time you
+%   use it, and only the short form every time after that.
+%   \acp{ime} does the same thing as \ac{ime}, but prints the plural.

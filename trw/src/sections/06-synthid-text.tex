@@ -1,0 +1,17 @@
+\section{SynthID-Text}
+
+% TODO: Explain tournament sampling with a small worked example, then detection.
+% State what it improves and where it still fails.
+
+\begin{algorithm}
+  \caption{Tournament sampling (simplified)}
+  \begin{algorithmic}[1]
+    \State Sample $2^m$ candidate tokens from the model
+    \For{each layer $\ell = 1, \dots, m$}
+      \State Pair up the remaining candidates
+      \State Keep the one with the higher key-based score $g_\ell$ in each pair,
+      breaking ties randomly
+    \EndFor
+    \State \Return the last remaining token
+  \end{algorithmic}
+\end{algorithm}

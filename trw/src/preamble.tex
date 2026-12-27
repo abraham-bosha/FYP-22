@@ -1,0 +1,110 @@
+% Page layout
+\usepackage[
+  a4paper,
+  top=1in,
+  bottom=1in,
+  left=1.25in,
+  right=1in,
+  headheight=15pt,
+]{geometry}
+
+% Fonts
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic,
+]
+\setmonofont{texgyrecursor}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic,
+]
+
+% Spacing and lists
+\usepackage{setspace}
+\setstretch{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=1em
+
+\usepackage{enumitem}
+\setlist{nosep}
+
+% Headings and page styles
+\usepackage[explicit,pagestyles]{titlesec}
+
+\titleformat{\section}
+{\centering\fontsize{14}{17}\selectfont\bfseries}
+{\thesection}{1em}{\MakeUppercase{#1}}
+\titleformat{name=\section,numberless}
+{\centering\fontsize{14}{17}\selectfont\bfseries}
+{}{0pt}{\MakeUppercase{#1}}
+\titleformat{\subsection}{\fontsize{13}{15}\selectfont\bfseries}{\thesubsection}{1em}{#1}
+\titleformat{\subsubsection}{\fontsize{12}{14.5}\selectfont\bfseries}{\thesubsubsection}{1em}{#1}
+\titlespacing*{\section}{0pt}{18pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+\setcounter{tocdepth}{2}
+
+\newpagestyle{main}{
+  \headrule
+  \sethead[\small\ifthesection{\sectionprefix\thesection\quad}{}\sectiontitle][][]
+  {}{}{\small\doctitle}
+  \setfoot[][][\thepage]{}{}{\thepage}
+}
+\renewpagestyle{plain}{ \sethead{}{}{} \setfoot[][][\thepage]{}{}{\thepage} }
+\pagestyle{main}
+
+\usepackage{emptypage}
+\raggedbottom
+
+% Tables and figures
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{longtable}
+\AtBeginEnvironment{longtable}{\singlespacing}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{caption}
+\captionsetup{
+  font={small,singlespacing},
+  labelfont=bf,
+  labelsep=colon,
+  justification=raggedright,
+  singlelinecheck=false,
+}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\AtBeginEnvironment{table}{\singlespacing}
+\AtBeginEnvironment{tabular}{\singlespacing}
+\AtBeginEnvironment{figure}{\singlespacing}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+
+% TOC entries for List of Tables and Figures
+\usepackage[nottoc,notbib]{tocbibind}
+
+% Appendices
+\usepackage[toc,title,titletoc]{appendix}
+
+% Abbreviations
+\usepackage{acro}
+\input{abbreviations-defs}
+
+% References
+\usepackage{csquotes}
+\usepackage{xurl}
+\usepackage[backend=biber,style=ieee]{biblatex}
+
+% Links
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+% Algorithms
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\AtBeginEnvironment{algorithm}{\singlespacing}
+\counterwithin{algorithm}{section}

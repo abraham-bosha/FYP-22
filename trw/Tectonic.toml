@@ -1,0 +1,12 @@
+[doc]
+name = "Technical Report Writing"
+bundle = "https://data1b.fullyjustified.net/tlextras-2022.0r0.tar"
+
+[[output]]
+name = "trw"
+type = "pdf"
+inputs = [
+    "trw.tex",
+]
+synctex = true
+shell_escape = false

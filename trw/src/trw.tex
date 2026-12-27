@@ -1,0 +1,49 @@
+\documentclass[a4paper,12pt,twoside]{article}
+
+\input{preamble}
+\input{macros}
+
+\addbibresource{refs.bib}
+
+\begin{document}
+
+\input{frontmatter/cover}
+
+\cleardoublepage
+\pagenumbering{roman}
+\pagestyle{plain}
+
+\input{frontmatter/declaration}
+\input{frontmatter/approval}
+\input{frontmatter/acknowledgements}
+\input{frontmatter/abstract}
+\input{frontmatter/contents}
+
+\cleardoublepage
+\pagenumbering{arabic}
+\pagestyle{main}
+
+\input{sections/01-introduction}
+\input{sections/02-how-language-models-write}
+\input{sections/03-early-approaches}
+\input{sections/04-green-red-list}
+\input{sections/05-gumbel-max}
+\input{sections/06-synthid-text}
+\input{sections/07-comparison}
+\input{sections/08-conclusion}
+
+\clearpage
+\begin{singlespace}
+  \printbibliography[heading=bibintoc,title=References]
+\end{singlespace}
+
+\begin{appendices}
+  \titleformat{\section}
+  {\centering\fontsize{14}{17}\selectfont\bfseries}
+  {Appendix~\thesection}{1em}{\MakeUppercase{#1}}
+  \gdef\sectionprefix{Appendix~}
+
+  \input{backmatter/mathematical-details}
+\end{appendices}
+
+\end{document}
