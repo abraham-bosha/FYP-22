@@ -7,6 +7,12 @@ versioned_files = [
 ]
 changelog = "proposal/CHANGELOG.md"
 
+[packages.fyp-i]
+versioned_files = [
+    { path = "fyp-i/VERSION", regex = '(?<version>\d+\.\d+\.\d+)' },
+]
+changelog = "fyp-i/CHANGELOG.md"
+
 # (===
 [[workflows]]
 name = "document-change"

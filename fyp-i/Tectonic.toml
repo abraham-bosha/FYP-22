@@ -1,0 +1,12 @@
+[doc]
+name = "fyp-i"
+bundle = "https://data1b.fullyjustified.net/tlextras-2022.0r0.tar"
+
+[[output]]
+name = "fyp-i"
+type = "pdf"
+inputs = [
+    "fyp-i.tex",
+]
+synctex = true
+shell_escape = false

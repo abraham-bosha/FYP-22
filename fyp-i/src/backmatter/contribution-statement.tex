@@ -1,0 +1,48 @@
+% TODO: Each member fills in and signs their own form.
+
+\chapter{Individual Contribution Statement}
+\label{app:contribution_statement}
+
+\newcommand{\contributionform}[2]{%
+  \section*{#1 (#2)}
+  Group project title: \doctitle
+
+  \begingroup
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{|P{3cm}|P{5cm}|P{3cm}|P{2cm}|}
+  \hline
+  Area & Specific contribution & Evidence & Estimated effort (\% of own time) \\
+  \hline
+  Requirements & & & \\
+  \hline
+  Design & & & \\
+  \hline
+  Implementation & & & \\
+  \hline
+  Database or data & & & \\
+  \hline
+  Testing & & & \\
+  \hline
+  Documentation & & & \\
+  \hline
+  Other & & & \\
+  \hline
+  \end{tabular}
+  \endgroup
+
+  I certify that the contribution described above accurately represents my work,
+  subject to the University's academic-integrity rules.
+
+  \vspace{1em}
+  Student signature: \rule{4cm}{0.4pt}\hfill Date: \rule{3cm}{0.4pt}
+
+  \vspace{1em}
+  Advisor acknowledgement: \rule{4cm}{0.4pt}\hfill Date: \rule{3cm}{0.4pt}
+  \clearpage
+}
+
+\contributionform{\memberone}{\idone}
+\contributionform{\membertwo}{\idtwo}
+\contributionform{\memberthree}{\idthree}
+\contributionform{\memberfour}{\idfour}
