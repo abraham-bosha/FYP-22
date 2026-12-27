@@ -86,7 +86,10 @@ install_tool() {
     local version=$3
     local var
 
-    if [[ -z $BIN_DIR ]] && installed_ok "$bin" "$version"; then
+    local target=$bin
+    [[ -n $BIN_DIR ]] && target="$BIN_DIR/$bin"
+
+    if installed_ok "$target" "$version"; then
         echo "==> $bin $version ok"
         return 0
     fi
