@@ -1,8 +1,44 @@
-% TODO: Write one general objective and 4-7 measurable specific objectives, with
-% targets for typing speed and accuracy against a stated baseline.
-
 \section{Objectives}
 
-\subsection*{General Objective}
+\subsection{General Objective}
 
-\subsection*{Specific Objectives}
+To design, implement, and evaluate an offline, privacy-preserving Android Input
+Method Editor (IME) that increases Amharic mobile typing speed and orthographic
+accuracy through many-to-many phonetic transliteration, variation- and
+error-tolerant decoding, conventional homophone resolution, and statistical word
+prediction.
+
+\subsection{Specific Objectives}
+
+\begin{enumerate}
+  \item To compile and normalize an Amharic lexical corpus from existing
+        published datasets, restoring conventional spellings across the four
+        homophone families, and to compress the resulting lexicon and N-gram
+        tables for on-device use.
+
+  \item To design and implement an offline transliteration decoder based on a
+        34-row many-to-many mapping schema that separates legitimate spelling
+        variations from typing errors, ranks homophones using corpus
+        information, and provides a fallback for out-of-vocabulary words,
+        targeting at least 85\% Top-1 and 95\% Top-5 conversion accuracy on
+        held-out data with per-keystroke latency below 20~ms on mid-range
+        Android devices.
+
+  \item To develop an on-device prediction module combining prefix-based word
+        completion, smoothed N-gram next-word prediction, and a local user
+        dictionary, and to measure the keystrokes it saves.
+
+  \item To develop an Android IME and companion application supporting a QWERTY
+        deferred-commit workflow, Ge'ez numeral conversion, Ethiopic
+        punctuation, switching to verbatim or English input, reversal of
+        committed words, an emoji panel, and clipboard history.
+
+  \item To benchmark alternative decoding and N-gram smoothing configurations,
+        and to compare the complete engine with the Desh and Hahu phonetic
+        keyboards using Top-1 and Top-5 accuracy, keystrokes per character,
+        response latency, and memory consumption.
+
+  \item To conduct an ethically approved user study with native Amharic speakers
+        comparing the IME with Desh, Hahu, and Fyn Geez in words per minute,
+        error rate, and System Usability Scale (SUS) score.
+\end{enumerate}
