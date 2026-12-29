@@ -1,5 +1,50 @@
-% TODO: Show with evidence what makes Amharic typing slow or error-prone, such as
-% spelling variation, homophones, mixed Amharic-English text, and Ge'ez numerals
-% and punctuation. Say who is affected and where current keyboards fall short.
-
 \section{Problem Statement}
+
+Amharic speakers who type on Android must choose between two imperfect options.
+Direct-entry keyboards require navigating multiple character groups or layers.
+Phonetic keyboards use familiar Latin keys, but do not always accommodate the
+way people actually type. Abebaw et al.~\cite{abebaw2023}, for instance,
+identify errors arising from unhandled double consonants and vowels and from
+differences among character-mapping conventions. An input method built on rigid
+mappings may consequently fail to recognize the intended word or produce an
+unintended Ethiopic form. Users also mix Ethiopic-script Amharic, English, and
+Latin-script Amharic in the same environment~\cite{destaw-etal-2022-question},
+so switching between them should not interrupt typing.
+
+Orthography poses an additional challenge. The groups
+\geez{ሀ}\slash\geez{ሐ}\slash\geez{ኀ}, \geez{ሰ}\slash\geez{ሠ},
+\geez{ጸ}\slash\geez{ፀ}, and \geez{አ}\slash\geez{ዐ} contain characters that sound
+the same or similar but are not necessarily interchangeable in conventional
+written Amharic. Research on machine translation for languages using the Ge'ez
+script shows that collapsing such distinctions has harmful
+consequences~\cite{nigatu2025case}. Pronunciation alone is therefore not enough
+to determine the appropriate written form of a word.
+
+A preliminary hands-on evaluation of widely used keyboards, conducted for this
+project, found the following shortcomings:
+
+\begin{itemize}
+  \item \textbf{Gboard} offers only direct Ethiopic entry for Amharic on
+        Android, with no phonetic transliteration.
+  \item \textbf{Desh} supports transliteration and word completion, but omits
+        some labialized forms (such as \geez{ኋ}, \geez{ቋ}, and \geez{ኟ}) and
+        lacks Ge'ez numerals, Ethiopic punctuation, next-word prediction, and
+        undo of committed words. Its ranking is also inconsistent: typing
+        \textit{Salam} does not offer \geez{ሰላም} as a candidate.
+  \item \textbf{Hahu} commits characters immediately under rigid rules, with no
+        candidate bar, spelling correction, word prediction, Ge'ez numerals, or
+        Ethiopic punctuation, and makes switching to English cumbersome.
+  \item \textbf{Fyn Geez} offers direct entry, handwriting, punctuation, and
+        basic word completion, but no transliteration, next-word prediction, or
+        Ge'ez numeral conversion.
+\end{itemize}
+
+The central problem addressed by this project is therefore the lack of an
+integrated, offline Android input method that combines variation- and
+error-tolerant phonetic transliteration, conventional homophone selection, word
+completion and next-word prediction, convenient bilingual input, Ge'ez numerals,
+Ethiopic punctuation, and reversal of committed words. This affects users who
+rely on mobile devices for messaging, education, journalism, and professional
+communication. The project seeks to address the problem by developing such an
+input method and evaluating its typing speed, accuracy, and usability against
+existing keyboards.
