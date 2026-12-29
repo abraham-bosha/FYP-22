@@ -1,4 +1,60 @@
-% TODO: State the supported language, platform and features, what is left out,
-% and limits such as offline operation and dialect coverage.
-
 \section{Scope and Limitations}
+
+\subsection{Scope of the Project}
+
+The project delivers an offline Amharic IME and companion application for
+Android, with supporting language-processing modules and an empirical
+evaluation. It covers:
+
+\begin{itemize}
+  \item \textbf{Keyboard and companion app:} A QWERTY layout with a suggestion
+        strip, a toggle for English input, an emoji panel, and clipboard
+        history. The companion app provides setup guidance, themes, a
+        transliteration reference, and a practice field.
+  \item \textbf{Transliteration and correction:} Deferred-commit conversion
+        using a 34-row many-to-many schema with typing-error correction. The
+        typed Latin text remains available as a candidate.
+  \item \textbf{Orthographic processing:} Corpus-informed homophone ranking and
+        a fallback for out-of-vocabulary words.
+  \item \textbf{Prediction and personalization:} Word completion, next-word
+        prediction, and a local user dictionary.
+  \item \textbf{Numerals and punctuation:} Conversion of whole numbers to Ge'ez
+        numerals and Ethiopic punctuation suggestions.
+  \item \textbf{Commit reversal:} Restoring committed words, numerals, and
+        punctuation to their Latin input within the current editing session.
+  \item \textbf{Offline operation:} The application requests no internet
+        permission; all typed data stays on the device.
+  \item \textbf{Evaluation:} Corpus preparation, offline benchmarks, and a
+        controlled user study.
+\end{itemize}
+
+\subsection{Out of Scope}
+
+The following are excluded to keep the project feasible within two semesters:
+
+\begin{itemize}
+  \item voice dictation and handwriting recognition;
+  \item direct Fidel grid layouts;
+  \item iOS and desktop clients, cloud synchronization, and server-side
+        inference;
+  \item neural language models and large transformers; and
+  \item dedicated support for other Ethiopic-script languages, including
+        Tigrinya, Blin, and classical Ge'ez.
+\end{itemize}
+
+\subsection{Limitations}
+
+\begin{enumerate}
+  \item \textbf{Commit reversal:} Reversal works only within a single input
+        session. It is disabled for pasted text, text from earlier sessions, and
+        text that the host application has modified.
+  \item \textbf{Corpus coverage:} Homophone selection and prediction depend on
+        the coverage and spelling consistency of the corpora. Rare names, slang,
+        and new expressions may be handled poorly.
+  \item \textbf{Morphological sparsity:} Amharic's rich morphology limits N-gram
+        coverage of infrequent word forms.
+  \item \textbf{Device constraints:} Memory and processing capacity limit model
+        size and response performance.
+  \item \textbf{Evaluation coverage:} A limited sample of volunteers, devices,
+        and typing tasks may not represent every user or long-term use.
+\end{enumerate}
