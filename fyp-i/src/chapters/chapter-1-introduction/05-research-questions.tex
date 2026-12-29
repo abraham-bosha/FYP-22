@@ -1,4 +1,35 @@
-% TODO: Ask questions that can be tested, such as which input features improve
-% typing speed or accuracy, and by how much. Link each to an objective.
-
 \section{Research and Development Questions}
+
+\begin{enumerate}
+  \item How do alternative decoding strategies, such as weighted lattice or
+        finite-state search and longest-match segmentation with edit-distance
+        correction, compare in conversion accuracy, out-of-vocabulary fallback
+        quality, and latency under informal spellings and typing errors?
+
+  \item To what extent can unigram and contextual N-gram information select
+        conventional spellings among homophone characters without collapsing
+        orthographic distinctions?
+
+  \item Which N-gram order and smoothing or backoff scheme, combined with word
+        completion and a user dictionary, gives the greatest keystroke savings
+        within an on-device storage budget?
+
+  \item Does an offline deferred-commit phonetic IME with prediction, numeral
+        and punctuation conversion, and commit reversal improve typing speed,
+        error rate, and usability compared with Desh, Hahu, and Fyn Geez?
+\end{enumerate}
+
+\subsection{Hypotheses}
+
+\begin{itemize}
+  \item \textbf{H1:} Separating many-to-many variation rules from
+        confidence-scored error correction yields higher Top-1 accuracy on mixed
+        variant and misspelled input than rigid rule matching or uncalibrated
+        correction alone.
+  \item \textbf{H2:} Statistical priors trained on homophone-audited corpora and
+        applied in context select conventional spellings more accurately than
+        unnormalized or unigram-only baselines.
+  \item \textbf{H3:} Deferred-commit phonetic entry with word completion,
+        next-word prediction, and commit reversal achieves higher typing speed
+        and lower corrected error rates than existing Amharic Android keyboards.
+\end{itemize}
