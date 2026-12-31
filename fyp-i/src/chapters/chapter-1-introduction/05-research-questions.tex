@@ -14,22 +14,24 @@
         completion and a user dictionary, gives the greatest keystroke savings
         within an on-device storage budget?
 
-  \item Does an offline deferred-commit phonetic IME with prediction, numeral
-        and punctuation conversion, and commit reversal improve typing speed,
-        error rate, and usability compared with Desh, Hahu, and Fyn Geez?
+  \item Does an offline deferred-commit phonetic \ac{ime} with prediction,
+        numeral and punctuation conversion, and commit reversal improve typing
+        speed, error rate, and usability compared with Desh, Hahu, and Fyn Geez?
 \end{enumerate}
 
 \subsection{Hypotheses}
 
-\begin{itemize}
-  \item \textbf{H1:} Separating many-to-many variation rules from
-        confidence-scored error correction yields higher Top-1 accuracy on mixed
-        variant and misspelled input than rigid rule matching or uncalibrated
-        correction alone.
-  \item \textbf{H2:} Statistical priors trained on homophone-audited corpora and
-        applied in context select conventional spellings more accurately than
-        unnormalized or unigram-only baselines.
-  \item \textbf{H3:} Deferred-commit phonetic entry with word completion,
-        next-word prediction, and commit reversal achieves higher typing speed
-        and lower corrected error rates than existing Amharic Android keyboards.
-\end{itemize}
+\begin{idlist}
+  \item[\hypo{hyp:decoding}] Separating many-to-many variation rules from
+  confidence-scored error correction yields higher Top-1 accuracy on mixed
+  variant and misspelled input than rigid rule matching or uncalibrated
+  correction alone.
+
+  \item[\hypo{hyp:normalization}] Statistical priors trained on
+  homophone-audited corpora and applied in context select conventional spellings
+  more accurately than unnormalized or unigram-only baselines.
+
+  \item[\hypo{hyp:ime}] Deferred-commit phonetic entry with word completion,
+  next-word prediction, and commit reversal achieves higher typing speed and
+  lower corrected error rates than existing Amharic Android keyboards.
+\end{idlist}

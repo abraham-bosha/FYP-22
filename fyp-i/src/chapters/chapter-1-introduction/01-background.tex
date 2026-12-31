@@ -23,9 +23,9 @@ alphabet~\cite{unicode18_ethiopic}.
 \subsection{Digital Text Entry and Input Method Editors}
 
 A standard QWERTY keyboard cannot provide a separate key for every Ethiopic
-character. This is addressed by software known as an \textit{Input Method
-Editor} (IME), which interprets keyboard or touch input and converts it into
-characters that can be inserted into an application.
+character. This is addressed by software known as an \ac{ime}, which interprets
+keyboard or touch input and converts it into characters that can be inserted
+into an application.
 
 Two approaches to Ethiopic text entry are common:
 
@@ -35,11 +35,10 @@ Two approaches to Ethiopic text entry are common:
         selection menus, and the user selects the required character.
 
   \item \textbf{Phonetic transliteration:} The user types an Amharic word in
-        Latin characters, generally following its pronunciation, and the IME
-        converts the keystrokes into Ethiopic characters. The System for
-        Ethiopic Representation in ASCII (SERA), for example, defines a
-        convention for representing Ethiopic text using ASCII
-        characters~\cite{sera1997}.
+        Latin characters, generally following its pronunciation, and the
+        \ac{ime} converts the keystrokes into Ethiopic characters. The
+        \ac{sera}, for example, defines a convention for representing Ethiopic
+        text using characters from the \ac{ascii} character set~\cite{sera1997}.
 \end{enumerate}
 
 Transliteration lets users type on a familiar layout without searching for
@@ -48,10 +47,10 @@ single standard: different users may spell the same Amharic word differently in
 Latin script, and such variation in mapping conventions is a recognized
 challenge for transliteration systems~\cite{abebaw2023}. Latin-script Amharic is
 also common in social media communication~\cite{destaw-etal-2022-question}. An
-effective Amharic IME must therefore handle both the mapping from Latin input to
-Ethiopic characters and the variation that occurs in ordinary typing.
+effective Amharic \ac{ime} must therefore handle both the mapping from Latin
+input to Ethiopic characters and the variation that occurs in ordinary typing.
 
-\subsection{The Mobile Ecosystem and Android IME Architecture}
+\subsection{The Mobile Ecosystem and Android \ac{ime} Architecture}
 
 Smartphones are an important platform for everyday digital communication in
 Ethiopia, including messaging, education, and information access. Android is
@@ -59,7 +58,7 @@ especially relevant, with 94.71\% of Ethiopia's mobile operating system market
 as of November 2026~\cite{statcounter2026android}.
 
 Android's input method framework allows third-party developers to implement
-custom keyboards. An Android IME is a service that extends the
+custom keyboards. An Android \ac{ime} is a service that extends the
 \texttt{Input\-Method\-Service}
 class~\cite{android_inputmethodservice}. It communicates with the application
 receiving text through the \texttt{Input\-Connection} interface, which provides
@@ -67,10 +66,10 @@ operations for committing text, reading the text around the cursor, and managing
 text composition~\cite{android_inputconnection}.
 
 This architecture separates the keyboard from the applications in which the user
-types. The IME presents the input interface, processes keystrokes, and commits
-the resulting text to the active field. It can also offer candidate suggestions
-and prediction without each application having to implement its own language
-support. Android is therefore a suitable platform for a dedicated Amharic
-keyboard that combines a familiar Latin layout with phonetic transliteration and
-language-aware processing. This project designs and develops such an input
-method, with particular attention to typing speed and accuracy.
+types. The \ac{ime} presents the input interface, processes keystrokes, and
+commits the resulting text to the active field. It can also offer candidate
+suggestions and prediction without each application having to implement its own
+language support. Android is therefore a suitable platform for a dedicated
+Amharic keyboard that combines a familiar Latin layout with phonetic
+transliteration and language-aware processing. This project designs and develops
+such an input method, with particular attention to typing speed and accuracy.

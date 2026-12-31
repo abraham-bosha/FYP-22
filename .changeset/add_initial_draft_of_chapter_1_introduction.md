@@ -1,5 +1,5 @@
 ---
-fyp-i: major
+fyp-i: minor
 ---
 
-# Add initial draft of Chapter 1 (Introduction)
+# Add Chapter 1 (Introduction)
