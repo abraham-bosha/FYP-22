@@ -29,3 +29,29 @@
   \makebox[0pt][l]{\raisebox{.15ex}{\hspace{0.1em}$\checkmark$}}%
   \phantom{$\square$}%
 }
+
+\usepackage{calc}
+\newlist{idlist}{itemize}{1}
+\setlist[idlist]{
+  font=\bfseries,
+  align=left,
+  labelwidth=\widthof{\bfseries NFR-00},
+  labelsep=1em,
+  leftmargin=!,
+}
+
+\newcounter{so}
+\renewcommand{\theso}{SO\arabic{so}}
+\newcommand{\so}[1]{\refstepcounter{so}\theso\label{#1}}
+
+\newcounter{hyp}
+\renewcommand{\thehyp}{H\arabic{hyp}}
+\newcommand{\hypo}[1]{\refstepcounter{hyp}\thehyp\label{#1}}
+
+\newcounter{fr}
+\renewcommand{\thefr}{FR-\ifnum\value{fr}<10 0\fi\arabic{fr}}
+\newcommand{\fr}[1]{\refstepcounter{fr}\thefr\label{#1}}
+
+\newcounter{nfr}
+\renewcommand{\thenfr}{NFR-\ifnum\value{nfr}<10 0\fi\arabic{nfr}}
+\newcommand{\nfr}[1]{\refstepcounter{nfr}\thenfr\label{#1}}
